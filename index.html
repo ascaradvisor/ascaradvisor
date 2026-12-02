@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AS Car Advisor</title>
+<meta name="description" content="Alex Silva – car buying advisor in South Florida, all makes, new and used. New, used, lease and trade-in help in English, Español and Português.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: straight-talking, friendly, local advisor — not a dealership ad
+   IDEA: a new-car window sticker; the form is the sticker you fill in
+   PICTURE: the lead form itself, set as a ruled window sticker in the first screen
+   COLOUR and TYPE: white sticker on the brand navy, electric-blue accent from the AS logo; Barlow Condensed + Barlow
+   LAYOUT: pitch + trust facts on the asphalt band, sticker form beside/below, then steps, about, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3f1,#0f1012);--ink:light-dark(#141518,#eceae6);--muted:light-dark(#5b5d63,#a3a5ab);
+--road:light-dark(#0b1630,#0a1022);--roadink:#f2f1ee;--card:light-dark(#ffffff,#1d1f23);
+--rule:light-dark(#d9d7d2,#33363c);--red:#1f5eff;--redink:#fff;--soft:light-dark(#e6eeff,#14224a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:linear-gradient(90deg,var(--road) 30%,color-mix(in srgb,var(--road) 78%,transparent)),url(img/hero.jpg) center 72%/cover var(--road);color:var(--roadink)}
+.logo img{display:block;height:58px;width:auto;background:#fff;border-radius:10px;padding:6px 12px}
+.portrait{width:100%;max-width:340px;aspect-ratio:318/570;object-fit:cover;border-radius:12px;box-shadow:0 18px 40px -18px #0b163080}
+.gallery h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,280px)) minmax(0,1fr);gap:18px;align-items:center}
+.shots img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;display:block}
+.igcta p{font-size:18px;margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto;padding:16px max(5vw,16px)}
+.logo{font:700 26px/1 "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{background:var(--red);color:#fff;padding:4px 8px;border-radius:4px}
+.langs{display:flex;gap:4px}
+.langs button{font:600 14px Barlow,sans-serif;min-height:40px;min-width:44px;border:1px solid #33406a;background:transparent;color:var(--roadink);border-radius:6px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--roadink);color:var(--road);border-color:var(--roadink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,4vw,56px);align-items:start;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px) max(5vw,16px) clamp(40px,6vw,80px);
+background:repeating-linear-gradient(90deg,transparent 0 46%,#1e2d55 46% 54%,transparent 54% 100%) bottom/120px 6px no-repeat}
+.hero h1{font-size:clamp(38px,5.4vw,58px);margin-top:8px}
+.hero h1 em{font-style:normal;color:#6f9bff}
+.lede{font-size:18px;color:#c3cbe0;max-width:34em;margin:18px 0 26px}
+.facts{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:12px}
+.facts li{display:flex;gap:12px;align-items:flex-start;color:#e4e4e7}
+.facts svg{flex:none;margin-top:3px}
+.quick{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:8px;font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer;border:0}
+.btn.red{background:var(--red);color:var(--redink)}
+.btn.ghost{border:1px solid #3a4a7a;color:var(--roadink);background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+/* the sticker */
+.sticker{background:var(--card);color:var(--ink);border-radius:10px;box-shadow:0 24px 60px -20px #000a,0 2px 0 #fff2 inset;overflow:hidden}
+.sticker .top{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:16px 20px;border-bottom:3px solid var(--ink)}
+.sticker .top h2{font-size:30px}
+.sticker .top small{font-size:13px;color:var(--muted);text-align:right}
+form{padding:6px 20px 20px}
+fieldset{border:0;border-bottom:1px solid var(--rule);margin:0;padding:14px 0}
+legend{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--red);padding:0;margin-bottom:8px;float:left;width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;clear:both}
+.full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+label .opt{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:light-dark(#fff,#15171a);border:1px solid var(--rule);border-radius:6px;min-height:44px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;cursor:pointer}
+.chips input:checked+span{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:3px solid #8fb0ff;outline-offset:2px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);padding:14px 0 4px}
+.consent input{width:22px;min-height:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:6px 0}
+form .btn.red{width:100%;font-size:18px;min-height:54px}
+.done{padding:24px 20px 26px;display:none}
+.done.on{display:block}
+.done h3{font-size:30px;margin-bottom:6px}
+.done pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:12px;font:14px/1.5 Barlow,sans-serif;max-height:220px;overflow:auto}
+.done .quick{margin-top:12px}
+.done .btn.ghost{color:var(--ink);border-color:var(--rule)}
+/* steps */
+.steps h2,.about h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:22px}
+.step .n{font:700 44px/1 "Barlow Condensed",sans-serif;color:var(--red)}
+.step h3{font-size:24px;margin:10px 0 6px}
+.step p{margin:0;color:var(--muted)}
+.helps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.helps li{padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:600}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.about p{max-width:62ch;margin:0 0 14px}
+.socials{display:grid;gap:10px}
+.socials a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:0 18px;background:var(--card);border:1px solid var(--rule);border-radius:10px;text-decoration:none;font-weight:600}
+.socials a span{color:var(--muted);font-weight:400;overflow-wrap:anywhere;text-align:right}
+footer{background:var(--road);color:#a4adc6;font-size:13px}
+footer p{max-width:1240px;margin:0 auto 6px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.about .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.shots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.igcta{grid-column:1/-1}}
+@media(max-width:640px){.portrait{max-width:260px}.grid3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.sticker .top small{display:none}}
+@media(prefers-reduced-motion:no-preference){.sticker{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{transform:translateY(18px);opacity:0}}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><img src="img/logo.png" alt="AS Car Advisor" width="168" height="78"></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+  </nav>
+  <section class="hero" id="top">
+    <div>
+      <h1 data-t="h1">Your next car, <em>without the runaround.</em></h1>
+      <p style="margin:0;font-weight:600;color:#8fb0ff" data-t="tag">Your advisor through your entire purchase</p>
+      <p class="lede" data-t="lede">Tell me what you're looking for. I'll find the right vehicle, work the numbers, and walk you through every step — so you only go in to sign and drive.</p>
+      <ul class="facts">
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1f5eff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span data-t="f1">Three years selling Toyotas in South Florida</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1f5eff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span data-t="f2">All makes and models, new and used, plus leases, financing and trade-ins</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1f5eff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span data-t="f3">English · Español · Português</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#1f5eff"/><path d="M5.5 10.3l3 3 6-6.3" stroke="#fff" stroke-width="2.2" fill="none"/></svg><span data-t="f4">Helping immigrant families buy their own car</span></li>
+      </ul>
+      <div class="quick">
+        <a class="btn red" id="callBtn" href="#"><span data-t="call">Call or text Alex</span>&nbsp;<span style="white-space:nowrap">(954) 469-5128</span></a>
+        <a class="btn ghost" href="https://calendly.com/ascaradvisor/30min" target="_blank" rel="noopener"><span data-t="book">Book a free 30-min call</span></a>
+        <a class="btn ghost" href="https://www.instagram.com/ascaradvisor/">Instagram @ascaradvisor</a>
+      </div>
+    </div>
+
+    <div class="sticker" id="form">
+      <div class="top"><h2 data-t="ftitle">Find my car</h2><small data-t="fsub">Takes about a minute.<br>No obligation.</small></div>
+      <form id="lead" novalidate>
+        <fieldset>
+          <legend data-t="lg1">About you</legend>
+          <div class="row">
+            <div class="full"><label for="name" data-t="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+            <div><label for="phone" data-t="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div><label for="email"><span data-t="email">Email</span> <span class="opt" data-t="optional">(optional)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend data-t="lg2">The vehicle</legend>
+          <div class="row">
+            <div><label for="model" data-t="model">Make and model</label>
+              <input id="model" name="model" data-tp="modelph" placeholder="e.g. Toyota RAV4, Honda CR-V, not sure yet"></div>
+            <div><label for="timeline" data-t="when">When do you want to buy?</label>
+              <select id="timeline" name="timeline">
+                <option value="This week" data-t="t1">This week</option>
+                <option value="Within 30 days" data-t="t2" selected>Within 30 days</option>
+                <option value="1–3 months" data-t="t3">1–3 months</option>
+                <option value="Just researching" data-t="t4">Just researching</option>
+              </select></div>
+            <div class="full"><span class="lbl" style="display:block;font-size:14px;font-weight:600;margin-bottom:6px" data-t="cond">New or used?</span>
+              <div class="chips">
+                <label><input type="radio" name="condition" value="New" checked><span data-t="new">New</span></label>
+                <label><input type="radio" name="condition" value="Used / Certified"><span data-t="used">Used / Certified</span></label>
+                <label><input type="radio" name="condition" value="Either"><span data-t="either">Either</span></label>
+              </div></div>
+            <div class="full"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px" data-t="pay">How do you want to pay?</span>
+              <div class="chips">
+                <label><input type="radio" name="payment" value="Finance" checked><span data-t="finance">Finance</span></label>
+                <label><input type="radio" name="payment" value="Lease"><span data-t="lease">Lease</span></label>
+                <label><input type="radio" name="payment" value="Cash"><span data-t="cash">Cash</span></label>
+              </div></div>
+            <div><label for="budget"><span data-t="budget">Monthly budget</span> <span class="opt" data-t="optional">(optional)</span></label><input id="budget" name="budget" inputmode="numeric" placeholder="$450"></div>
+            <div><label for="trade" data-t="trade">Trading in a vehicle?</label><input id="trade" name="trade" data-tp="tradeph" placeholder="e.g. 2019 Honda Civic, 60k miles"></div>
+            <div class="full"><label for="notes"><span data-t="notes">Anything else?</span> <span class="opt" data-t="optional">(optional)</span></label><textarea id="notes" name="notes" data-tp="notesph" placeholder="Colour, trim, features, credit situation…"></textarea></div>
+          </div>
+        </fieldset>
+        <div class="row" style="padding-top:12px">
+          <div class="full"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px" data-t="reach">Best way to reach you</span>
+            <div class="chips">
+              <label><input type="radio" name="contact" value="Text" checked><span data-t="text">Text</span></label>
+              <label><input type="radio" name="contact" value="Call"><span data-t="callc">Call</span></label>
+              <label><input type="radio" name="contact" value="WhatsApp"><span>WhatsApp</span></label>
+              <label><input type="radio" name="contact" value="Email"><span data-t="email">Email</span></label>
+            </div></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="consent" required><span data-t="consent">I agree that Alex Silva / AS Car Advisor may contact me by call, text or email about my vehicle search. Consent is not a condition of purchase. Message and data rates may apply; reply STOP to opt out.</span></label>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn red" type="submit" id="send" data-t="send">Send my request</button>
+      </form>
+      <div class="done" id="done" aria-live="polite">
+        <h3 data-t="thanks">Got it — thank you!</h3>
+        <p data-t="thanks2">Alex will reach out shortly. If you'd like an answer even faster, send your request straight to his phone:</p>
+        <pre id="summary"></pre>
+        <div class="quick">
+          <a class="btn red" id="smsBtn" href="#" data-t="textit">Text this to Alex</a>
+          <a class="btn ghost" id="waBtn" href="#">WhatsApp</a>
+          <a class="btn ghost" id="mailBtn" href="#">Email</a>
+          <button class="btn ghost" type="button" id="copyBtn" data-t="copy">Copy</button>
+          <a class="btn red" href="https://calendly.com/ascaradvisor/30min" target="_blank" rel="noopener" data-t="book2">Pick a time to talk</a>
+        </div>
+        <p id="contactLine" style="font-size:14px;color:var(--muted);margin-top:12px"></p>
+      </div>
+    </div>
+  </section>
+</header>
+
+<main>
+  <section class="band steps">
+    <div class="wrap">
+      <h2 data-t="howh">How it works</h2>
+      <div class="grid3">
+        <div class="step"><div class="n">1</div><h3 data-t="s1h">Tell me what you want</h3><p data-t="s1p">Model, budget, timing and trade-in. Fill out the form or just send me a text.</p></div>
+        <div class="step"><div class="n">2</div><h3 data-t="s2h">I do the legwork</h3><p data-t="s2p">I find the vehicle, check availability and get you clear numbers — payment, down and trade value — before you commit to anything.</p></div>
+        <div class="step"><div class="n">3</div><h3 data-t="s3h">You sign and drive</h3><p data-t="s3p">When the deal makes sense to you, we set a time. No hours of back-and-forth at the desk.</p></div>
+      </div>
+      <ul class="helps">
+        <li data-t="h1x">All makes and models</li><li data-t="h7x">New vehicles</li><li data-t="h2x">Used &amp; Certified</li><li data-t="h3x">Leases</li><li data-t="h4x">Financing help</li><li data-t="h5x">Trade-ins</li><li data-t="h6x">First-time buyers</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band about" style="padding-top:0">
+    <div class="wrap">
+      <img class="portrait" src="img/portrait.jpg" alt="Alex Silva, AS Car Advisor" width="318" height="570">
+      <div>
+        <h2 data-t="abh">Hi, I'm Alex Silva</h2>
+        <p data-t="ab1">I spent three years as a Toyota sales advisor here in South Florida, so I know the lineup, the incentives and how the deal actually comes together. Now I help people get the right car, from any manufacturer, new or used, on their terms.</p>
+        <p data-t="ab2">I'm Brazilian and have lived in the U.S. for 43 years, so I know what it's like to navigate a big purchase in a new country. I work with you in English, Spanish or Portuguese, with trust, transparency and dedication. Leave your info above or call/text me at <a href="tel:+19544695128" style="white-space:nowrap">(954) 469-5128</a>.</p>
+        <div class="quick"><a class="btn red" href="#form" data-t="cta">Start my request</a>
+        <a class="btn ghost" style="color:var(--ink);border-color:var(--rule)" href="https://calendly.com/ascaradvisor/30min" target="_blank" rel="noopener" data-t="book">Book a free 30-min call</a></div>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/ascaradvisor/">Instagram <span>@ascaradvisor</span></a>
+        <a href="https://www.facebook.com/103456922848129">Facebook <span>Alex Silva Car Sales</span></a>
+        <a href="https://www.tiktok.com/@asilvatoyotaadvisor">TikTok <span>@asilvatoyotaadvisor</span></a>
+        <a href="https://www.youtube.com/channel/UCjEcfvAubecZdtjJfl3jnLg">YouTube <span>AS Car Advisor</span></a>
+        <a href="mailto:ascaradvisor@gmail.com">Email <span>ascaradvisor@gmail.com</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band gallery">
+    <div class="wrap">
+      <h2 data-t="igh">From my Instagram</h2>
+      <div class="shots">
+        <a href="https://www.instagram.com/ascaradvisor/"><img src="img/ig1.jpg" alt="Dicas para comprar um carro – AS Car Advisor flyer" loading="lazy"></a>
+        <a href="https://www.instagram.com/ascaradvisor/"><img src="img/ig2.jpg" alt="White Toyota Camry at sunset" loading="lazy"></a>
+        <div class="igcta">
+          <p data-t="igp">Tips on buying, financing and trading in — in English, Spanish and Portuguese. Follow along for new posts every week.</p>
+          <a class="btn red" href="https://www.instagram.com/ascaradvisor/" data-t="igf">Follow @ascaradvisor</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <p>© <span id="yr"></span> AS Car Advisor · Alex Silva · South Florida</p>
+  <p data-t="disc">Independent car advisor. Not affiliated with or endorsed by Toyota Motor Corporation. Toyota and model names are trademarks of their respective owners.</p>
+</footer>
+
+<script>
+{
+/* ====== EDIT THESE ====== */
+const CONFIG = {
+  phone: "+19544695128",       // Alex's mobile
+  email: "ascaradvisor@gmail.com", // where leads should go
+  formEndpoint: "https://formspree.io/f/mjywdaey"            // optional: a Formspree/Getform URL, e.g. https://formspree.io/f/abcd1234
+};
+/* ======================== */
+
+const T = {
+es:{e3:'No pudimos enviar tu solicitud automáticamente. Toca "Enviar por texto a Alex" abajo para que le llegue.',modelph:'ej. Toyota RAV4, Honda CR-V, aún no sé',h7x:'Vehículos nuevos',book:'Agenda una llamada gratis de 30 min',book2:'Elige un horario para hablar',igh:'De mi Instagram',igp:'Consejos para comprar, financiar y hacer trade-in — en inglés, español y portugués. Sígueme para nuevos posts cada semana.',igf:'Seguir a @ascaradvisor',tag:'Tu asesor durante toda tu compra',f4:'Ayudo a familias inmigrantes a tener su propio carro',h1:'Tu próximo carro, <em>sin complicaciones.</em>',lede:'Dime qué buscas. Encuentro el vehículo correcto, trabajo los números y te acompaño en cada paso — solo vas a firmar y manejar.',f1:'Tres años vendiendo Toyota en el sur de Florida',f2:'Todas las marcas y modelos, nuevos y usados, además de lease, financiamiento y trade-ins',call:'Llama o escribe a Alex',ftitle:'Encuentra mi carro',fsub:'Toma un minuto.<br>Sin compromiso.',lg1:'Sobre ti',name:'Nombre completo',phone:'Celular',email:'Correo',optional:'(opcional)',lg2:'El vehículo',model:'Marca y modelo',notsure:'Aún no sé',other:'Otro',when:'¿Cuándo quieres comprar?',t1:'Esta semana',t2:'En 30 días',t3:'1–3 meses',t4:'Solo investigando',cond:'¿Nuevo o usado?',new:'Nuevo',used:'Usado / Certificado',either:'Cualquiera',pay:'¿Cómo quieres pagar?',finance:'Financiar',lease:'Lease',cash:'Contado',budget:'Presupuesto mensual',trade:'¿Tienes vehículo para trade-in?',notes:'¿Algo más?',reach:'Mejor forma de contactarte',text:'Texto',callc:'Llamada',consent:'Acepto que Alex Silva / AS Car Advisor me contacte por llamada, texto o correo sobre mi búsqueda de vehículo. El consentimiento no es condición de compra. Pueden aplicar tarifas de mensajes y datos; responde STOP para cancelar.',send:'Enviar mi solicitud',thanks:'¡Listo, gracias!',thanks2:'Alex te contactará pronto. Si quieres una respuesta aún más rápida, envía tu solicitud directo a su teléfono:',textit:'Enviar por texto a Alex',copy:'Copiar',howh:'Cómo funciona',s1h:'Dime qué quieres',s1p:'Modelo, presupuesto, tiempo y trade-in. Llena el formulario o mándame un texto.',s2h:'Yo hago el trabajo',s2p:'Busco el vehículo, verifico disponibilidad y te doy números claros — pago, inicial y valor del trade-in — antes de comprometerte.',s3h:'Firmas y manejas',s3p:'Cuando el trato tenga sentido para ti, fijamos una hora. Sin horas de ida y vuelta en el escritorio.',h1x:'Todas las marcas y modelos',h2x:'Usados y Certificados',h3x:'Leases',h4x:'Ayuda con financiamiento',h5x:'Trade-ins',h6x:'Primeros compradores',abh:'Hola, soy Alex Silva',ab1:'Trabajé tres años como asesor de ventas de Toyota aquí en el sur de Florida, así que conozco la línea, los incentivos y cómo se arma un trato. Ahora ayudo a la gente a conseguir el carro correcto, de cualquier marca, nuevo o usado, en sus términos.',ab2:'Soy brasileño y vivo en EE.UU. hace 43 años, así que sé lo que es hacer una compra grande en un país nuevo. Te atiendo en inglés, español o portugués, con confianza, transparencia y dedicación. Deja tu información arriba o llámame/escríbeme al <a href="tel:+19544695128" style="white-space:nowrap">(954) 469-5128</a>.',cta:'Comenzar mi solicitud',disc:'Asesor de autos independiente. No afiliado ni respaldado por Toyota Motor Corporation. Toyota y los nombres de modelos son marcas de sus respectivos dueños.',tradeph:'ej. Honda Civic 2019, 60k millas',notesph:'Color, versión, equipamiento, situación de crédito…',e1:'Por favor escribe tu nombre y celular.',e2:'Por favor acepta ser contactado para que Alex pueda responderte.'},
+pt:{e3:'Não conseguimos enviar seu pedido automaticamente. Toque em "Enviar por SMS ao Alex" abaixo para que chegue até ele.',modelph:'ex. Toyota RAV4, Honda CR-V, ainda não sei',h7x:'Veículos novos',book:'Agende uma conversa grátis de 30 min',book2:'Escolha um horário para conversar',igh:'Do meu Instagram',igp:'Dicas para comprar, financiar e trocar seu carro — em inglês, espanhol e português. Me siga para novos posts toda semana.',igf:'Seguir @ascaradvisor',tag:'Seu consultor durante toda a sua compra',f4:'Ajudo famílias imigrantes a realizar o sonho do carro próprio',h1:'Seu próximo carro, <em>sem enrolação.</em>',lede:'Me diga o que você procura. Eu encontro o veículo certo, faço as contas e te acompanho em cada etapa — você só vai para assinar e dirigir.',f1:'Três anos vendendo Toyota no sul da Flórida',f2:'Todas as marcas e modelos, novos e usados, além de leasing, financiamento e troca',call:'Ligue ou mande mensagem',ftitle:'Encontre meu carro',fsub:'Leva um minuto.<br>Sem compromisso.',lg1:'Sobre você',name:'Nome completo',phone:'Celular',email:'E-mail',optional:'(opcional)',lg2:'O veículo',model:'Marca e modelo',notsure:'Ainda não sei',other:'Outro',when:'Quando quer comprar?',t1:'Esta semana',t2:'Em 30 dias',t3:'1–3 meses',t4:'Só pesquisando',cond:'Novo ou usado?',new:'Novo',used:'Usado / Certificado',either:'Tanto faz',pay:'Como quer pagar?',finance:'Financiar',lease:'Leasing',cash:'À vista',budget:'Orçamento mensal',trade:'Tem veículo para troca?',notes:'Mais alguma coisa?',reach:'Melhor forma de contato',text:'Mensagem',callc:'Ligação',consent:'Concordo que Alex Silva / AS Car Advisor entre em contato por ligação, mensagem ou e-mail sobre minha busca de veículo. O consentimento não é condição de compra. Tarifas de mensagens e dados podem ser aplicadas; responda STOP para cancelar.',send:'Enviar meu pedido',thanks:'Pronto, obrigado!',thanks2:'Alex vai entrar em contato em breve. Se quiser uma resposta ainda mais rápida, envie seu pedido direto para o celular dele:',textit:'Enviar por SMS ao Alex',copy:'Copiar',howh:'Como funciona',s1h:'Me diga o que você quer',s1p:'Modelo, orçamento, prazo e troca. Preencha o formulário ou me mande uma mensagem.',s2h:'Eu faço o trabalho',s2p:'Encontro o veículo, confiro a disponibilidade e te passo números claros — parcela, entrada e valor da troca — antes de você se comprometer.',s3h:'Você assina e dirige',s3p:'Quando o negócio fizer sentido para você, marcamos um horário. Sem horas de vai-e-vem na mesa.',h1x:'Todas as marcas e modelos',h2x:'Usados e Certificados',h3x:'Leasing',h4x:'Ajuda com financiamento',h5x:'Troca',h6x:'Primeiro carro',abh:'Oi, eu sou o Alex Silva',ab1:'Passei três anos como consultor de vendas Toyota aqui no sul da Flórida, então conheço a linha, os incentivos e como o negócio realmente se fecha. Agora ajudo as pessoas a conseguir o carro certo, de qualquer marca, novo ou usado, do jeito delas.',ab2:'Sou brasileiro e moro nos EUA há 43 anos, então sei como é fazer uma compra grande em um país novo. Atendo em inglês, espanhol ou português, com confiança, transparência e dedicação. Deixe seus dados acima ou ligue/mande mensagem: <a href="tel:+19544695128" style="white-space:nowrap">(954) 469-5128</a>.',cta:'Começar meu pedido',disc:'Consultor de veículos independente. Não afiliado nem endossado pela Toyota Motor Corporation. Toyota e os nomes dos modelos são marcas de seus respectivos donos.',tradeph:'ex. Honda Civic 2019, 60 mil milhas',notesph:'Cor, versão, opcionais, situação de crédito…',e1:'Por favor, informe seu nome e celular.',e2:'Por favor, aceite ser contatado para que o Alex possa responder.'}
+};
+const EN = {e3:'We could not send your request automatically. Please tap "Text this to Alex" below so it reaches him.',e1:'Please enter your name and mobile number.',e2:'Please agree to be contacted so Alex can get back to you.'};
+const $ = s => document.querySelector(s);
+let lang = 'en';
+document.querySelectorAll('[data-t]').forEach(el => el.dataset.en = el.innerHTML);
+document.querySelectorAll('[data-tp]').forEach(el => el.dataset.enp = el.placeholder);
+const tr = k => (T[lang] && T[lang][k]) || EN[k] || '';
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = l === 'en' ? el.dataset.en : (T[l][el.dataset.t] || el.dataset.en);
+    el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = l === 'en' ? el.dataset.enp : (T[l][el.dataset.tp] || el.dataset.enp));
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try{localStorage.setItem('asca-lang', l)}catch(e){}
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+let saved = null; try{saved = localStorage.getItem('asca-lang')}catch(e){}
+const nav = (navigator.language || 'en').slice(0,2);
+setLang(saved || (T[nav] ? nav : 'en'));
+
+const digits = CONFIG.phone.replace(/[^\d+]/g,'');
+const pretty = CONFIG.phone.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
+$('#callBtn').href = 'tel:' + digits;
+$('#yr').textContent = new Date().getFullYear();
+
+$('#lead').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const v = k => (f.get(k) || '').toString().trim();
+  if(!v('name') || v('phone').replace(/\D/g,'').length < 7){ $('#err').textContent = tr('e1'); return; }
+  if(!$('#consent').checked){ $('#err').textContent = tr('e2'); return; }
+  $('#err').textContent = '';
+  const data = {Name:v('name'),Phone:v('phone'),Email:v('email'),Model:v('model'),Condition:v('condition'),Payment:v('payment'),Budget:v('budget'),'Trade-in':v('trade'),Timeline:v('timeline'),Contact:v('contact'),Language:lang.toUpperCase(),Notes:v('notes')};
+  const text = 'New lead – AS Car Advisor\n' + Object.entries(data).filter(([,x]) => x).map(([k,x]) => k + ': ' + x).join('\n');
+  let ok=false;
+  if(CONFIG.formEndpoint){
+
+    try{ const r = await fetch(CONFIG.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({...data,_subject:'New lead – '+data.Name})}); ok=r.ok; }catch(err){}
+
+  }
+  $('#summary').textContent = text;
+  const body = encodeURIComponent(text);
+  $('#smsBtn').href = 'sms:' + digits + '?&body=' + body;
+  $('#mailBtn').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('New lead – ' + data.Name) + '&body=' + body;
+  $('#waBtn').href ='https://wa.me/' + digits.replace('+','') + '?text=' + body;
+  $('#contactLine').textContent = 'Alex: ' + pretty + (CONFIG.email.includes('example.com') ? '' : ' · ' + CONFIG.email);
+  e.target.style.display = 'none';
+  $('#done').classList.add('on');
+  if(CONFIG.formEndpoint && !ok){ $('#done h3').textContent = tr('e3'); $('#done h3').style.fontSize='22px'; }
+  $('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copyBtn').addEventListener('click', async () => {
+  try{ await navigator.clipboard.writeText($('#summary').textContent); $('#copyBtn').textContent = '✓'; }catch(e){}
+});
+}
+</script>
+</body>
+</html>
